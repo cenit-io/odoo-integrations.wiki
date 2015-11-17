@@ -2,5 +2,28 @@ ShipStation is a web-based software designed to help eCommerce retailers process
 
 The `Cenit.io`_ platform provides a collection that allows you to integrate with Shipstation's API with ease.
 
+Quick Installation Guide
+========================
+
+The only data you need to successfully install the Shipstation Integration `addon`_ for Odoo are the ``API Key`` and ``API Secret`` related to your Shipstation account. You can follow the steps described in the `addon`_ description if you are unsure on how to get those.
+
+Usage
+=====
+
+Once installed, the `addon`_ features will allow you to send any data you want as Shipstation Schemas. To do so, all you need is add `Data types` describing how to transform your Odoo models into the Shipstation ones.
+
+Let's see some examples, go and create a new `Data type`.
+
+Orders
+++++++
+
+The most popular choice to map as Shipstation Orders are Odoo's ``stock.picking`` (also known as `Picking List`). 
+
+But first things first, for the `Name` we recommend using something that'll let you know quickly what's the `Data type` about, something like "Picking List as Shipstation Order".
+
+This model actually refers to product movements on your warehouses (both in and out), so you will need to restrict them to those with ``picking_type_code`` set as ``outgoing``. This is accomplished on the `Conditions` tab of the `Data type` form. You may also consider to restrict those which ``state`` is ``draft``, as those are not yet confirmed.
+
+
 
 .. _Cenit.io: https://cenit.io 
+.. _addon: https://apps.openerp.com/apps/modules/8.0/cenit_shipstation/
