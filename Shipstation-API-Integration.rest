@@ -1,0 +1,10 @@
+=============================
+ Shipstation API Integration
+=============================
+
+ShipStation is a web-based software designed to help eCommerce retailers process, fulfill, and ship their orders from all the most popular marketplaces and shopping carts using all the top carriers.
+
+The `Cenit.io`_ platform provides a collection that allows you to integrate with Shipstation's API with ease.
+
+
+.. _Cenit.io: https://cenit.io 
