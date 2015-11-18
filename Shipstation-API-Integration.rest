@@ -88,7 +88,21 @@ Now we are all for the mapping. Let's examine the ``Order.json`` schema properti
   - **Model value**: ``{carrier_id.name}``
   - **Type**: ``Default``
 
-  Notice that this would require the additional ``delivery`` addon to be installed on your system, otherwise you might as well omit this from the mapping.
+  Notice that this would require the additional ``delivery`` addon to be installed on your system, otherwise you might as well omit this from the mapping. 
+
+  Also, it is likely that the ``name`` field won't do the trick, so, if you can do so, maybe a more specific mapping can be made, check the next alternative example:
+
+  - **Schema property**: ``carrierCode``
+  - **Model value**: ``{"UPS": "ups", "FedEx": "fedex"}.get(obj.carrier_id.name, "ups")``
+  - **Type**: ``Python code``
+
+  or even something more generic:
+
+  - **Schema property**: ``carrierCode``
+  - **Model value**: ``obj.carrier_id.name.lower().replace(" ", "_").replace(".", "_")``
+  - **Type**: ``Python code``
+
+  just make sure all your carriers will be correctly processed in order to avoid crashes further down the road.
 
 These are some of the possible mappings for `value` fields, but there are some others that won't be mapped as easily.
 
@@ -164,6 +178,76 @@ That should do it for the moment. Save the `Data type` and head back to the one 
   - **Type**: ``Model``
   - **Reference**: set this to the newly created `Data type` for the `Partner`'s address.
   - **Cardinality**: ``2one``
+
+Another important complex property of the Order model refers to the list of items to be shipped with the order (check out the **items** property). For that one we will need to do something similar to what we did for the billing and shipping addresses.
+
+So save the `Data type` again (leave the ``Enabled`` tick unchecked) and let us create a new one that maps Odoo's ``stock.move`` (you should see it as ``Stock Move``) items as Shipstation's ``order_item``.
+
+Order Item
+----------
+
+As usual name your `Data type`, something like "StockMove as Shipstation OrderItem" should be enough, for the model choose ``Stock Move``, set the library to ``Shipstation`` and the schema to ``order_item.json``.
+
+As with the partner's address above, this `Data type` should trigger no events, so we won't set any conditions or triggers on it.
+
++ **orderItemId**: this is an internal property used by Shipstation and we won't be using it.
+
++ **lineItemKey**: `string` - An identifier for the OrderItem in the originating system.
+
+  - **Schema property**: ``lineItemKey``
+  - **Model value**: ``id``
+  - **Type**: ``Field``
+
++ **sku**: `string` - The SKU (stock keeping unit) identifier for the product associated with this line item.
+
+  - **Schema property**: ``sku``
+  - **Model value**: ``{product_id.code}``
+  - **Type**: ``Default``
+
++ **name**: `string` - The name of the product associated with this line item.
+
+  - **Schema property**: ``name``
+  - **Model value**: ``{product_id.name_template}``
+  - **Type**: ``Default``
+
++ **quantity**: `number` - The quantity of product ordered.
+
+  - **Schema property**: ``quantity``
+  - **Model value**: ``product_qty``
+  - **Type**: ``Field``
+
++ **unitPrice**: `number` - The sell price of a single item specified by the order source.
+
+  - **Schema property**: ``unitPrice``
+  - **Model value**: ``price_unit``
+  - **Type**: ``Field``
+
+That should be enough for the now. Save the `Data type` and let us return to the Order one.
+
+----
+
+As you can see, the **items** property refers not to a single object, but rather a list (expressed as an array), so we will be using a ``2many`` cardinality for this one.
+
++ **items**: `OrderItem` - Array of purchased items.
+
+  - **Schema property**: ``items``
+  - **Model value**: ``move_lines``
+  - **Type**: ``Model``
+  - **Reference**: set this to the newly created `Data type` for the `Stock Move`.
+  - **Cardinality**: ``2many``
+
+With this you should have a fairly functional mapping of your ``Picking List`` to Shipstation's ``Order``, all that is left is to determine when to trigger the sending of your data to Shipstation.
+
+Go to the `Triggers` tab and add a new one. Select the `On creation or update` option and that's all folks!
+
+Check back the ``Enabled`` tick and save the `Data type`.  
+
+Testing
+-------
+
+In order to test the mappings go to the `Warehouse` tab on the top panel, and under `All Operations` choose any `Delivery order`.
+
+`Edit` it, modify something (probably adding a note would be right so not to disturb the actual content on the delivery) and `Save` it. If it does matches the `Conditions` for the `Data type`, you should able to see in `Cenit.io`_'s data integrator, a record for that specific `Picking List`.
 
 
 To be continued
