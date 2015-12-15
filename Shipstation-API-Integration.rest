@@ -102,7 +102,7 @@ properties.
   originating system. This is typically a username or email address.
 
   - **Schema property**: ``customerUsername``
-  - **Model value**: ``{partner_id.login}``
+  - **Model value**: ``{partner_id.user_id.login}``
   - **Type**: ``Default``
 
 + **customerEmail**: `string` - The customer's email address.
