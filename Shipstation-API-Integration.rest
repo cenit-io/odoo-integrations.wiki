@@ -74,7 +74,7 @@ properties.
 + **createDate**: also an internal property set by Shipstation.
 + **modifyDate**: as above.
 + **paymentDate**: at present this value is not obtainable, due to the internal
-  structure of the ``Picking List``. Good thing is not mandatory.
+  structure of the ``Picking List``. A good thing is not mandatory.
 
 
 + **orderStatus**: `string` - The order's status. Possible values:
@@ -119,7 +119,7 @@ properties.
   - **Type**: ``Default``
 
   Notice that this would require the additional ``delivery`` addon to be
-  installed on your system, otherwise you might as well omit this from the
+  installed on your system, otherwise, you might as well omit this from the
   mapping.
 
   Also, it is likely that the ``name`` field won't do the trick, so, if you can
@@ -230,7 +230,7 @@ for the Order.
 
 Another important complex property of the Order model refers to the list of
 items to be shipped with the order (check out the **items** property). For that
-one we will need to do something similar to what we did for the billing and
+one, we will need to do something similar to what we did for the billing and
 shipping addresses.
 
 So save the `Data type` again (leave the ``Enabled`` tick unchecked) and let us
@@ -276,7 +276,7 @@ so we won't set any conditions or triggers on it.
   - **Model value**: ``product_qty``
   - **Type**: ``Field``
 
-+ **unitPrice**: `number` - The sell price of a single item specified by the
++ **unitPrice**: `number` - The selling price of a single item specified by the
   order source.
 
   - **Schema property**: ``unitPrice``
@@ -301,7 +301,7 @@ this one.
     `Stock Move`.
   - **Cardinality**: ``2many``
 
-With this you should have a fairly functional mapping of your ``Picking List``
+With this, you should have a fairly functional mapping of your ``Picking List``
 to Shipstation's ``Order``, all that is left is to determine when to trigger the
 sending of your data to Shipstation.
 
@@ -317,7 +317,7 @@ In order to test the mappings go to the `Warehouse` tab on the top panel, and
 under `All Operations` choose any `Delivery order`.
 
 `Edit` it, modify something (probably adding a note would be right so not to
-disturb the actual content on the delivery) and `Save` it. If it does matches
+disturb the actual content on the delivery) and `Save` it. If it does match
 the `Conditions` for the `Data type`, you should able to see in `Cenit.io`_'s
 data integrator, a record for that specific `Picking List`.
 
