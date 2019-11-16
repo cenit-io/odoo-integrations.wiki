@@ -23,7 +23,7 @@ how to transform your Odoo models into the Shipstation ones.
 Let's see some examples, go and create a new `Data type`.
 
 Orders
-++++++
+------
 
 The most popular choice to map as Shipstation Orders are Odoo's
 ``stock.picking`` (also known as `Picking List`).
